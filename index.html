@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 활용 나침반</title>
+    <meta
+      name="description"
+      content="반복되는 불편과 병목을 바탕으로, 당신에게 맞는 AI 활용 시작점을 찾아주는 웹 질문지"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="landing-section" class="section active">
+        <div class="container">
+          <header class="landing-header">
+            <span class="logo-icon">🧭</span>
+            <h1 class="app-title">AI 활용 나침반</h1>
+            <p class="app-subtitle">“AI로 뭘 해야 하지?”를 “여기부터 써보면 되겠다”로 바꾸기</p>
+          </header>
+
+          <div id="saved-notice">
+            <div class="saved-notice-title">저장된 응답이 있어요</div>
+            <div class="saved-notice-desc">이전 진행 상태를 이어서 하거나, 처음부터 다시 시작할 수 있어요.</div>
+            <div class="saved-notice-actions">
+              <button id="resume-btn" class="btn btn-outline-primary">계속하기</button>
+              <button id="discard-btn" class="btn btn-secondary">새로 시작</button>
+            </div>
+          </div>
+
+          <article class="card intro-card">
+            <h2 class="intro-heading">많은 사람이 AI에 빨리 흥미를 잃는 이유는, 도구가 약해서가 아니라 출발점이 추상적이기 때문이에요.</h2>
+            <div class="intro-body">
+              <p>사람들은 보통 “AI가 대단하다”는 건 아는데, <strong>내 삶의 어디를 먼저 덜어줄지</strong>는 잘 모릅니다. 그러면 앱 만들기나 자동화를 상상만 하다가, 결국 채팅 몇 번 해보고 끝나기 쉬워요.</p>
+              <p>이 질문지는 당신의 <strong>반복되는 불편, 미루는 일, 설명 피로, 정리 병목</strong>을 찾아서, 지금 가장 현실적인 AI 시작점을 제안합니다.</p>
+            </div>
+          </article>
+
+          <div class="feature-chips">
+            <span class="feature-chip">반복 업무 찾기</span>
+            <span class="feature-chip">소통 피로 찾기</span>
+            <span class="feature-chip">정리 병목 찾기</span>
+            <span class="feature-chip">2주 실험 제안</span>
+          </div>
+
+          <article class="card card-sm">
+            <p class="intro-body">질문은 약 3~5분 정도 걸려요. 정답은 없고, “지금의 나”를 대충 솔직하게 골라주면 충분합니다.</p>
+          </article>
+
+          <div class="landing-cta">
+            <button id="start-btn" class="btn btn-primary">질문 시작하기</button>
+            <p class="disclaimer">이 결과는 진단이 아니라 출발점이에요. 당신에게 맞는 첫 실험을 찾기 위한 가벼운 나침반입니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="question-section" class="section">
+        <div class="container">
+          <div class="progress-area">
+            <div class="progress-top">
+              <span id="step-label" class="step-label">STEP 1 / 14</span>
+              <button id="save-exit-btn" class="save-exit-btn">잠깐 멈추고 저장</button>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="question-card"></div>
+
+          <div class="nav-row">
+            <button id="back-btn" class="btn btn-back">이전</button>
+            <button id="next-btn" class="btn btn-next dimmed" disabled>다음</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results-section" class="section">
+        <div class="container" id="results-content"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
