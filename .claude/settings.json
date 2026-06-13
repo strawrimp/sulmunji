@@ -1,0 +1,17 @@
+{
+  "extraKnownMarketplaces": {
+    "mattpocock": {
+      "source": "settings",
+      "name": "mattpocock",
+      "plugins": [
+        {
+          "name": "mattpocock-skills",
+          "source": {
+            "source": "github",
+            "repo": "mattpocock/skills"
+          }
+        }
+      ]
+    }
+  }
+}

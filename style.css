@@ -964,3 +964,93 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
 }
+
+/* Follow-up free-text under chips */
+.followup-textarea {
+  margin-top: 14px;
+  min-height: 64px;
+}
+
+/* Before / after one-liner */
+.before-after {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(58, 157, 143, 0.1);
+  border: 1px solid rgba(58, 157, 143, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  line-height: 1.6;
+}
+
+/* Copy-paste prompt blocks */
+.prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prompt-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.prompt-step {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prompt-body {
+  flex: 1 1 auto;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prompt-text {
+  margin: 0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.btn-prompt-copy {
+  align-self: flex-end;
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-prompt-copy:hover {
+  background: var(--primary-light);
+}
+
+.btn-prompt-copy.copied {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
