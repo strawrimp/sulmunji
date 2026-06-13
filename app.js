@@ -4,14 +4,15 @@ const questions = [
   {
     id: 'role',
     type: 'chips',
-    prompt: '요즘 나를 가장 잘 설명하는 역할은 무엇에 가까운가요?',
-    hint: '제일 가까운 걸 하나 고르면 돼요.',
+    prompt: '요즘 나를 가장 잘 설명하는 역할은 무엇에 가까운가요?\n(일과 일상, 둘 다 포함해서 생각해도 돼요)',
+    hint: '일하는 사람만이 아니라, 생활을 운영하는 사람으로도 골라보면 좋아요.',
     options: [
       { label: '직장인 / 팀원', value: 'worker', scores: { chat: 1, templates: 1 } },
       { label: '팀장 / 리더', value: 'leader', scores: { communication: 2, templates: 1 } },
       { label: '프리랜서 / 1인 사업', value: 'solo', scores: { automation: 1, vibe: 1 } },
       { label: '창작자 / 기획자', value: 'creator', scores: { knowledge: 1, templates: 1 } },
-      { label: '학생 / 학습자', value: 'learner', scores: { knowledge: 2, chat: 1 } }
+      { label: '학생 / 학습자', value: 'learner', scores: { knowledge: 2, chat: 1 } },
+      { label: '개인 일정·생활 운영', value: 'life_ops', scores: { templates: 1, automation: 1, knowledge: 1 } }
     ]
   },
   {
