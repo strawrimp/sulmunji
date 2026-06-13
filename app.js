@@ -26,7 +26,9 @@ const questions = [
   {
     id: 'timeUse',
     type: 'chips',
+    multi: true,
     prompt: '요즘 시간을 제일 많이 잡아먹는 일은 어떤 쪽인가요?',
+    hint: '해당되는 걸 여러 개 골라도 좋아요.',
     options: [
       { label: '답장, 설명, 보고', value: 'comm', scores: { communication: 3, templates: 2 } },
       { label: '자료 찾기, 읽기, 요약', value: 'research', scores: { knowledge: 3, chat: 1 } },
@@ -65,7 +67,9 @@ const questions = [
   {
     id: 'friction',
     type: 'chips',
+    multi: true,
     prompt: '“이건 해야 하는데 기운이 너무 빠진다” 싶은 구간은 어디인가요?',
+    hint: '해당되는 걸 여러 개 골라도 좋아요.',
     options: [
       { label: '초안 잡기', value: 'drafting', scores: { chat: 3, templates: 1 } },
       { label: '정리와 구조화', value: 'structuring', scores: { knowledge: 3, chat: 1 } },
@@ -437,7 +441,7 @@ function renderQuestion() {
 
   elements.stepLabel.textContent = `STEP ${state.currentStep + 1} / ${visible.length}`;
   elements.progressFill.style.width = `${((state.currentStep + 1) / visible.length) * 100}%`;
-  elements.backBtn.style.visibility = state.currentStep === 0 ? 'hidden' : 'visible';
+  elements.backBtn.style.display = state.currentStep === 0 ? 'none' : '';
 
   const animationClass = state.direction === 'backward' ? 'animate-slide-left' : 'animate-slide-right';
   const answer = state.answers[question.id];
@@ -445,13 +449,15 @@ function renderQuestion() {
   let inputMarkup = '';
   if (question.type === 'chips') {
     const options = resolveOptions(question, state.answers);
+    const isSelected = (value) =>
+      question.multi ? Array.isArray(answer) && answer.includes(value) : answer === value;
     inputMarkup = `
       ${question.hint ? `<p class="chip-hint">${question.hint}</p>` : ''}
-      <div class="chips-group">
+      <div class="chips-group ${question.multi ? 'chips-multi' : ''}">
         ${options
           .map(
             (option) => `
-          <button class="chip-btn ${answer === option.value ? 'selected' : ''}" data-option-value="${escapeAttr(option.value)}">
+          <button class="chip-btn ${isSelected(option.value) ? 'selected' : ''}" data-option-value="${escapeAttr(option.value)}">
             ${option.label}
           </button>`
           )
@@ -509,10 +515,19 @@ function bindQuestionInputs(question) {
   if (question.type === 'chips') {
     elements.questionCard.querySelectorAll('[data-option-value]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const prev = state.answers[question.id];
-        state.answers[question.id] = btn.dataset.optionValue;
-        // 분기 기준 답이 바뀌면, 그에 딸린 후속 답을 무효화해 엉뚱한 변수 잔존을 막는다.
-        if (prev !== btn.dataset.optionValue) invalidateDownstream(question.id);
+        const value = btn.dataset.optionValue;
+        if (question.multi) {
+          // 멀티: 선택 토글. 배열로 보관.
+          const current = Array.isArray(state.answers[question.id]) ? state.answers[question.id] : [];
+          state.answers[question.id] = current.includes(value)
+            ? current.filter((v) => v !== value)
+            : [...current, value];
+        } else {
+          const prev = state.answers[question.id];
+          state.answers[question.id] = value;
+          // 분기 기준 답이 바뀌면, 그에 딸린 후속 답을 무효화해 엉뚱한 변수 잔존을 막는다.
+          if (prev !== value) invalidateDownstream(question.id);
+        }
         persistProgress();
         renderQuestion();
       });
@@ -575,6 +590,9 @@ function isAnswered(question, answer) {
   if (question.type === 'scale') {
     return typeof answer === 'number';
   }
+  if (question.multi) {
+    return Array.isArray(answer) && answer.length > 0;
+  }
   return typeof answer === 'string' && answer.length > 0;
 }
 
@@ -625,8 +643,11 @@ function calculateScores() {
 
     if (question.type === 'chips') {
       const options = resolveOptions(question, state.answers);
-      const option = options.find((item) => item.value === answer);
-      if (option?.scores) mergeScores(totals, option.scores);
+      const selected = question.multi ? (Array.isArray(answer) ? answer : []) : [answer];
+      selected.forEach((value) => {
+        const option = options.find((item) => item.value === value);
+        if (option?.scores) mergeScores(totals, option.scores);
+      });
     }
 
     if (question.type === 'scale' && typeof question.scores === 'function') {

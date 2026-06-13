@@ -1054,3 +1054,83 @@ body {
   color: #fff;
   border-color: var(--primary);
 }
+
+/* =============================================
+   Design polish v2 — multi-select + 정렬/완성도
+   ============================================= */
+
+/* 멀티 선택 칩: 체크 표시로 단일 선택과 구분 */
+.chips-multi .chip-btn {
+  position: relative;
+}
+
+.chips-multi .chip-btn.selected {
+  padding-left: 34px;
+}
+
+.chips-multi .chip-btn.selected::before {
+  content: '✓';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* 멀티 칩은 토글 느낌이라 과한 확대 대신 살짝만 */
+.chips-multi .chip-btn.selected {
+  transform: none;
+}
+
+/* 칩 공통: 가벼운 호버 리프트로 클릭 가능함을 분명히 */
+.chip-btn {
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.chip-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(232, 105, 42, 0.14);
+}
+
+.chip-btn.selected {
+  box-shadow: 0 3px 12px rgba(232, 105, 42, 0.28);
+}
+
+/* 내비게이션: 두 버튼 높이·정렬 일치, 단독일 때 꽉 차게 중앙 */
+.nav-row {
+  align-items: stretch;
+}
+
+.btn-back,
+.btn-next {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 카드 호버 시 미세한 입체감(결과 카드 등) */
+.rec-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.rec-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+}
+
+/* 섹션 라벨 가독성 살짝 강화 */
+.rec-section-label {
+  letter-spacing: 0.2px;
+}
+
+/* 모바일에서 칩 터치 타깃 키우기 */
+@media (max-width: 480px) {
+  .chip-btn {
+    padding: 12px 18px;
+    font-size: 14.5px;
+  }
+}
